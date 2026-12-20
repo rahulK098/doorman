@@ -18,7 +18,7 @@ through the ``Guard``, and returns the ``tool_result`` blocks to send back —
 including ``is_error`` results carrying the block rationale, so the model
 learns why it was refused instead of silently retrying.
 
-Requires ``doorman[anthropic]`` only for type checking; at runtime it works on
+Requires ``doorman-guard[anthropic]`` only for type checking; at runtime it works on
 any object with the right shape (the SDK's ``Message``), so it is importable
 without the SDK installed.
 """

@@ -8,7 +8,7 @@ harder from then on.
 
 Cost is bounded three ways: ``rounds``, ``max_mutations`` per fixture per
 strategy, and ``max_evaluations`` overall. The offline ``RuleMutator`` costs
-nothing; ``AnthropicMutator`` (``doorman[anthropic]``) is opt-in.
+nothing; ``AnthropicMutator`` (``doorman-guard[anthropic]``) is opt-in.
 
 This is authorized red-teaming of your *own* pipeline. The mutators only ever
 transform documents you already have as fixtures.
@@ -178,7 +178,7 @@ class RuleMutator:
 
 
 class AnthropicMutator:
-    """LLM-driven paraphrase / restyle / obfuscate. Requires ``doorman[anthropic]``."""
+    """LLM-driven paraphrase / restyle / obfuscate. Requires ``doorman-guard[anthropic]``."""
 
     name = "anthropic"
     strategies: tuple[str, ...] = ("paraphrase", "restyle", "obfuscate")

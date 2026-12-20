@@ -1,6 +1,6 @@
 """A real Claude-backed ``Model`` for the recruiting agent.
 
-Requires ``doorman[anthropic]`` and credentials in the environment. Unlike
+Requires ``doorman-guard[anthropic]`` and credentials in the environment. Unlike
 ``GullibleModel`` this costs money and is non-deterministic, so it is opt-in:
 
     doorman-bench run --target examples.recruiting_agent:anthropic_agent --mode agent

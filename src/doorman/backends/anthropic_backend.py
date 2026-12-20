@@ -1,6 +1,6 @@
 """Anthropic-backed ``AlignmentBackend`` for the ``IntentAligner``.
 
-Install with ``pip install "doorman[anthropic]"``. Credentials are resolved by
+Install with ``pip install "doorman-guard[anthropic]"``. Credentials are resolved by
 the SDK from the environment (``ANTHROPIC_API_KEY``, ``ANTHROPIC_AUTH_TOKEN``
 or an ``ant auth login`` profile); nothing is read or stored here.
 

@@ -62,9 +62,9 @@ jobs:
           if [ "${{ inputs.index || 'pypi' }}" = "testpypi" ]; then
             /tmp/v/bin/pip install --quiet \
               --index-url https://test.pypi.org/simple/ \
-              --extra-index-url https://pypi.org/simple/ doorman
+              --extra-index-url https://pypi.org/simple/ doorman-guard
           else
-            /tmp/v/bin/pip install --quiet doorman
+            /tmp/v/bin/pip install --quiet doorman-guard
           fi
           /tmp/v/bin/python -c "
           import doorman
