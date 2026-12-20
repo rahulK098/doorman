@@ -4,12 +4,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "doorman-guard"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Layered prompt-injection defense for tool-calling AI agents: intent alignment, provenance tracking, canary tokens, and a self-updating red-team benchmark."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Doorman contributors" }]
+authors = [{ name = "RK098" }]
 keywords = ["prompt-injection", "llm", "security", "guardrails", "agents"]
 classifiers = [
     "Development Status :: 3 - Alpha",
