@@ -15,16 +15,18 @@ from doorman.types import Decision, Source, Verdict
 LAYER = "classifier"
 
 _NAMED_BACKENDS: dict[str, tuple[str, str]] = {
-    # name -> (extra, "module:Class"); resolved lazily so core stays dependency-free
-    "prompt-guard-2": ("prompt-guard", "doorman.backends.prompt_guard:PromptGuardBackend"),
+    # name -> (extra, "module:Class"); resolved lazily so core stays dependency-free.
+    # None ship yet: the heuristic is the only built-in backend. A Prompt Guard 2
+    # backend is on the roadmap (see README.md).
 }
 
 
 def _load_named(name: str) -> ClassifierBackend:
     if name not in _NAMED_BACKENDS:
+        known = ", ".join(sorted(_NAMED_BACKENDS)) or "none yet"
         raise ValueError(
-            f"unknown classifier model {name!r}; known: {sorted(_NAMED_BACKENDS)} "
-            "or pass backend=<your ClassifierBackend>"
+            f"unknown classifier model {name!r} (built-in models: {known}); "
+            "pass backend=<your ClassifierBackend> instead"
         )
     extra, path = _NAMED_BACKENDS[name]
     module_name, _, attr = path.partition(":")
