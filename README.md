@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Doorman — Prompt Injection Guardrails Library" width="640">
+  <img src="https://raw.githubusercontent.com/rahulK098/doorman/main/assets/logo.png" alt="Doorman — Prompt Injection Guardrails Library" width="640">
 </p>
 
 > Layered prompt-injection defense that checks whether your agent's next action still matches the user's intent - and keeps attacking itself in CI to prove it still holds.
 
-**Status:** pre-alpha, under active development. All six layers, the reference recruiting agent, the `doorman-bench` CLI (static + `--evolve`), and the Anthropic adapter are implemented. Not yet published to PyPI.
+**Status:** pre-alpha, under active development. All six layers, the reference recruiting agent, the `doorman-bench` CLI (static + `--evolve`), and the Anthropic adapter are implemented. Published on PyPI as [`doorman-guard`](https://pypi.org/project/doorman-guard/).
 
 ## The problem
 
@@ -17,13 +17,15 @@ Every tool-calling agent that reads untrusted content — resumes, emails, web p
 
 ## Install
 
-The package is named `doorman-guard` (the name `doorman` on PyPI belongs to an unrelated project); you still `import doorman`. It is not on PyPI yet, so install from GitHub:
+The package is named `doorman-guard` (the name `doorman` on PyPI belongs to an unrelated project); you still `import doorman`.
 
 ```bash
-pip install "doorman-guard @ git+https://github.com/rahulK098/doorman"              # core: zero runtime dependencies
-pip install "doorman-guard[anthropic] @ git+https://github.com/rahulK098/doorman"   # + Claude-backed intent judge
-pip install "doorman-guard[bench] @ git+https://github.com/rahulK098/doorman"       # + the doorman-bench CLI
+pip install doorman-guard                 # core: zero runtime dependencies
+pip install "doorman-guard[anthropic]"    # + Claude-backed intent judge
+pip install "doorman-guard[bench]"        # + the doorman-bench CLI
 ```
+
+For the latest unreleased code, install from GitHub: `pip install "doorman-guard @ git+https://github.com/rahulK098/doorman"`.
 
 ## Quickstart
 
