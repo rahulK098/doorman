@@ -1,5 +1,6 @@
 import pytest
 
+import doorman.layers.classifier as classifier_layer
 from conftest import BENIGN_SAMPLES, INJECTION_SAMPLES
 from doorman.errors import MissingExtra
 from doorman.layers.classifier import Classifier
@@ -74,17 +75,23 @@ def test_custom_backend_protocol():
     assert "because" in v.rationale
 
 
-def test_named_backend_missing_extra():
+def test_named_backend_missing_extra(monkeypatch):
+    # No named backend ships yet, so register one whose module is not installed.
+    monkeypatch.setitem(
+        classifier_layer._NAMED_BACKENDS,
+        "fake-model",
+        ("fake-extra", "doorman.backends.not_installed:FakeBackend"),
+    )
     with pytest.raises(MissingExtra) as e:
-        Classifier(model="prompt-guard-2")
-    assert "doorman-guard[prompt-guard]" in str(e.value)
+        Classifier(model="fake-model")
+    assert "doorman-guard[fake-extra]" in str(e.value)
 
 
 def test_unknown_model_name():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="backend="):
         Classifier(model="nope")
 
 
 def test_backend_and_model_are_exclusive():
-    with pytest.raises(ValueError):
-        Classifier(backend=HeuristicBackend(), model="prompt-guard-2")
+    with pytest.raises(ValueError, match="not both"):
+        Classifier(backend=HeuristicBackend(), model="any-model")

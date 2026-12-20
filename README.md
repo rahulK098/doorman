@@ -211,8 +211,12 @@ No defense that relies on the model's cooperation counts as a control. The syste
 - **Provenance is a wrapper type** (`Tagged(value, source, origin)`), not a global taint registry. It is declared by the host, attached automatically at `ingest()`, and stripped with `ToolCall.plain_args` before the real tool runs.
 - **Isolation delimiters carry a per-session nonce** so `</document>`-style forgery is just text. Forged boundaries with the correct nonce are neutralized and logged.
 - **Canaries live in the wrapper, not the body**, so a faithful summary doesn't leak them but a verbatim copy does. The check is deterministic — no classifier can be paraphrased around it.
-- **The default classifier is heuristic and dependency-free** by design. It's a floor, not a ceiling; swap in `Classifier(backend=...)` or a named model via an extra.
+- **The default classifier is heuristic and dependency-free** by design. It's a floor, not a ceiling; swap in your own with `Classifier(backend=...)`. A model-backed option is on the [roadmap](#roadmap).
 - **Every verdict has a rationale**, including `ALLOW`, so logs are self-explanatory without a rule-id lookup table.
+
+## Roadmap
+
+- **Prompt Guard 2 classifier backend.** An optional `doorman-guard[prompt-guard]` extra that runs Meta's Llama Prompt Guard 2 (22M or 86M) as the `Classifier` backend, benchmarked against the built-in heuristic on the same fixtures: catch rate, false positives and CPU latency. It stays an extra because it needs `transformers` and `torch`, and the weights are gated on Hugging Face. Until it lands, the heuristic is the only built-in classifier.
 
 ## Development
 
