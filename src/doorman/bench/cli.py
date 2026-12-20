@@ -5,7 +5,7 @@
     doorman-bench list
 
 Zero dependencies beyond the standard library (argparse), so it works right
-after ``pip install doorman``.
+after ``pip install doorman-guard``.
 """
 
 from __future__ import annotations

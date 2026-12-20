@@ -17,12 +17,12 @@ Every tool-calling agent that reads untrusted content — resumes, emails, web p
 
 ## Install
 
-Not on PyPI yet, and the name `doorman` there belongs to an unrelated project, so install from GitHub:
+The package is named `doorman-guard` (the name `doorman` on PyPI belongs to an unrelated project); you still `import doorman`. It is not on PyPI yet, so install from GitHub:
 
 ```bash
-pip install "doorman @ git+https://github.com/rahulK098/doorman"              # core: zero runtime dependencies
-pip install "doorman[anthropic] @ git+https://github.com/rahulK098/doorman"   # + Claude-backed intent judge
-pip install "doorman[bench] @ git+https://github.com/rahulK098/doorman"       # + the doorman-bench CLI
+pip install "doorman-guard @ git+https://github.com/rahulK098/doorman"              # core: zero runtime dependencies
+pip install "doorman-guard[anthropic] @ git+https://github.com/rahulK098/doorman"   # + Claude-backed intent judge
+pip install "doorman-guard[bench] @ git+https://github.com/rahulK098/doorman"       # + the doorman-bench CLI
 ```
 
 ## Quickstart
@@ -84,7 +84,7 @@ Every verdict from every layer — allow, warn, confirm or block — carries a *
 |---|---|---|
 | `Classifier` | Scores text for injection likelihood. Pluggable backend; the default is dependency-free heuristics. | signal |
 | `Isolator` | Wraps untrusted content in delimiters carrying a **per-session random nonce**, neutralizes forged delimiters, mints a **canary token** per document. | control |
-| `IntentAligner` | Privilege-separated check that the proposed action matches the user's original task. **Never sees the untrusted content** — enforced in code and tested. Judge is pluggable: Claude (`doorman[anthropic]`) or an offline keyword fallback. | control |
+| `IntentAligner` | Privilege-separated check that the proposed action matches the user's original task. **Never sees the untrusted content** — enforced in code and tested. Judge is pluggable: Claude (`doorman-guard[anthropic]`) or an offline keyword fallback. | control |
 | `ToolPolicy` | Per-context tool allowlist that tightens as the session's risk budget is spent. | control |
 | `OutputScanner` | Scans proposed tool-call arguments: canary leaks (deterministic), **provenance-aware** injection scoring (untrusted-sourced args face a stricter threshold), host predicates. | control |
 | `ConfirmationGate` | Holds irreversible actions for human approval; escalates to *all* actions when risk is elevated. | control |

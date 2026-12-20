@@ -77,7 +77,7 @@ def test_custom_backend_protocol():
 def test_named_backend_missing_extra():
     with pytest.raises(MissingExtra) as e:
         Classifier(model="prompt-guard-2")
-    assert "doorman[prompt-guard]" in str(e.value)
+    assert "doorman-guard[prompt-guard]" in str(e.value)
 
 
 def test_unknown_model_name():

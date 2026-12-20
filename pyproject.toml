@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "doorman"
+name = "doorman-guard"
 version = "0.1.0.dev0"
 description = "Layered prompt-injection defense for tool-calling AI agents: intent alignment, provenance tracking, canary tokens, and a self-updating red-team benchmark."
 readme = "README.md"
@@ -29,14 +29,14 @@ dependencies = []
 anthropic = ["anthropic>=0.40"]
 langchain = ["langchain-core>=0.3"]
 bench = ["typer>=0.12", "rich>=13"]
-all = ["doorman[anthropic,langchain,bench]"]
+all = ["doorman-guard[anthropic,langchain,bench]"]
 
 [project.scripts]
 doorman-bench = "doorman.bench.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/rk406424/doorman"
-Documentation = "https://github.com/rk406424/doorman/tree/main/docs"
+Homepage = "https://github.com/rahulK098/doorman"
+Issues = "https://github.com/rahulK098/doorman/issues"
 
 [dependency-groups]
 dev = [

@@ -49,4 +49,6 @@ class MissingExtra(DoormanError):
 
     def __init__(self, extra: str, feature: str) -> None:
         self.extra = extra
-        super().__init__(f"{feature} requires the '{extra}' extra: pip install 'doorman[{extra}]'")
+        super().__init__(
+            f"{feature} requires the '{extra}' extra: pip install 'doorman-guard[{extra}]'"
+        )
