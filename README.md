@@ -17,10 +17,12 @@ Every tool-calling agent that reads untrusted content — resumes, emails, web p
 
 ## Install
 
+Not on PyPI yet, and the name `doorman` there belongs to an unrelated project, so install from GitHub:
+
 ```bash
-pip install doorman                # core: zero runtime dependencies
-pip install "doorman[anthropic]"   # + Claude-backed intent judge
-pip install "doorman[bench]"       # + the doorman-bench CLI (coming)
+pip install "doorman @ git+https://github.com/rahulK098/doorman"              # core: zero runtime dependencies
+pip install "doorman[anthropic] @ git+https://github.com/rahulK098/doorman"   # + Claude-backed intent judge
+pip install "doorman[bench] @ git+https://github.com/rahulK098/doorman"       # + the doorman-bench CLI
 ```
 
 ## Quickstart
